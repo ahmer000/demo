@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Agent Factory</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #11302e;
+      --muted: #4b6462;
+      --paper: #fff;
+      --mist: #eef4f2;
+      --teal: #0c7a78;
+      --line: #cfdedb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--mist);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(2.25rem, 7vw, 4.5rem);
+      line-height: 1;
+    }
+    .lede {
+      max-width: 52ch;
+      margin: 0 0 36px;
+      color: var(--muted);
+      font-size: 1.125rem;
+    }
+    .industries {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .industries a {
+      display: block;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: capitalize;
+    }
+    .industries a:hover,
+    .industries a:focus-visible {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Voice Agent Factory</h1>
+    <p class="lede">Choose an industry demo to explore a tailored AI voice assistant.</p>
+    <nav class="industries" aria-label="Industry demos">
+      <a href="./accounting/">Accounting</a>
+      <a href="./automotive/">Automotive</a>
+      <a href="./construction/">Construction</a>
+      <a href="./dental/">Dental</a>
+      <a href="./electrical/">Electrical</a>
+      <a href="./fitness/">Fitness</a>
+      <a href="./hvac/">HVAC</a>
+      <a href="./legal/">Legal</a>
+      <a href="./medical/">Medical</a>
+      <a href="./plumbing/">Plumbing</a>
+      <a href="./real-estate/">Real Estate</a>
+      <a href="./restaurant/">Restaurant</a>
+      <a href="./roofing/">Roofing</a>
+      <a href="./salon/">Salon</a>
+      <a href="./veterinary/">Veterinary</a>
+    </nav>
+  </main>
+</body>
+</html>
