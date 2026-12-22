@@ -187,55 +187,6 @@
     document.title = "AI voice assistant demo for " + name + " | Haventech";
   })();
 </script>
-
-
-<script>
-  // Start/stop button for the Dograh widget (Headless mode). Safe if the widget has not loaded.
-  (function () {
-    var btn = document.getElementById("talk-btn"), msg = document.getElementById("talk-status");
-    if (!btn) return;
-    var status = "idle";
-    function paint() {
-      var live = status === "connected" || status === "connecting";
-      btn.textContent = status === "connecting" ? "Connecting..." : live ? "End call" : "Start talking";
-      msg.textContent = status === "failed" ? "Could not connect. Check your microphone permission and try again." : "";
-    }
-    function hook() {
-      if (window.DograhWidget && window.DograhWidget.onStatusChange) {
-        window.DograhWidget.onStatusChange(function (s) { status = s; paint(); });
-        return true;
-      }
-      return false;
-    }
-    var tries = 0, t = setInterval(function () { if (hook() || ++tries > 40) clearInterval(t); }, 250);
-    btn.addEventListener("click", function () {
-      if (!window.DograhWidget) { msg.textContent = "The voice assistant is still loading. Please try again in a moment."; return; }
-      if (status === "connected" || status === "connecting") window.DograhWidget.end(); else window.DograhWidget.start();
-    });
-  })();
-</script>
-<script>
-  (function(d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s); js.id = id;
-    js.src = 'https://app.dograh.com/embed/dograh-widget.js?token=emb_miq3rvIxA6vG73nc2yYHDgAmrhcLwj1-oI1gaJGfQxw&environment=production&apiEndpoint=https://api.dograh.com';
-    // Details about this visitor, available in your prompts as
-    // {{initial_context.page_url}}. Edit these or add your own.
-    js.setAttribute('data-dograh-context', JSON.stringify({
-      page_url: window.location.href,
-      today: new Date().toISOString().slice(0, 10)
-    }));
-    js.async = true;
-    fjs.parentNode.insertBefore(js, fjs);
-  }(document, 'script', 'dograh-widget'));
-</script>
-<!-- ============================================================
-     PASTE YOUR DOGRAH EMBED CODE BELOW THIS LINE
-     (Dograh dashboard > your agent > Settings > Add to Website >
-      Configure Widget > Copy Code)
-     It is a <script> block. Replace this whole comment with it.
-     ============================================================ -->
 <!-- Dograh Widget -->
 <script>
   (function(d, s, id) {
@@ -253,6 +204,15 @@
     fjs.parentNode.insertBefore(js, fjs);
   }(document, 'script', 'dograh-widget'));
 </script>
+
+<!-- ============================================================
+     PASTE YOUR DOGRAH EMBED CODE BELOW THIS LINE
+     (Dograh dashboard > your agent > Settings > Add to Website >
+      Configure Widget > Copy Code)
+     It is a <script> block. Replace this whole comment with it.
+     ============================================================ -->
+<!-- Dograh Widget -->
+
 
 </body>
 </html>
