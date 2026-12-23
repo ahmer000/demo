@@ -190,27 +190,32 @@
 
 
 <script>
-  // Start/stop button for the Dograh widget (Headless mode). Safe if the widget has not loaded.
+  // Start/stop button for the Dograh widget. Safe if the widget has not loaded yet.
   (function () {
     var btn = document.getElementById("talk-btn"), msg = document.getElementById("talk-status");
     if (!btn) return;
-    var status = "idle";
+    var status = "idle", hooked = false;
     function paint() {
-      var live = status === "connected" || status === "connecting";
-      btn.textContent = status === "connecting" ? "Connecting..." : live ? "End call" : "Start talking";
+      btn.textContent = status === "connecting" ? "Connecting... (click to cancel)" : status === "connected" ? "End call" : "Start talking";
       msg.textContent = status === "failed" ? "Could not connect. Check your microphone permission and try again." : "";
     }
     function hook() {
+      if (hooked) return true;
       if (window.DograhWidget && window.DograhWidget.onStatusChange) {
-        window.DograhWidget.onStatusChange(function (s) { status = s; paint(); });
-        return true;
+        window.DograhWidget.onStatusChange(function (s) { status = s; console.log("[demo] call status:", s); paint(); });
+        hooked = true; return true;
       }
       return false;
     }
-    var tries = 0, t = setInterval(function () { if (hook() || ++tries > 40) clearInterval(t); }, 250);
+    var tries = 0, t = setInterval(function () { if (hook() || ++tries > 80) clearInterval(t); }, 250);
     btn.addEventListener("click", function () {
-      if (!window.DograhWidget) { msg.textContent = "The voice assistant is still loading. Please try again in a moment."; return; }
-      if (status === "connected" || status === "connecting") window.DograhWidget.end(); else window.DograhWidget.start();
+      hook();
+      var w = window.DograhWidget;
+      if (!w) { msg.textContent = "The voice assistant is still loading. Please try again in a moment."; return; }
+      try {
+        if (status === "connected") { w.end(); }
+        else { if (status === "connecting") { try { w.end(); } catch (e) {} } w.start(); }
+      } catch (e) { msg.textContent = "Could not start: " + (e && e.message ? e.message : e); console.error(e); }
     });
   })();
 </script>
