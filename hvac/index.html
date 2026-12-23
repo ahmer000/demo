@@ -93,26 +93,11 @@
   .stage h2 { font-size: 1.1rem; margin: 0 0 4px; }
   .stage p { margin: 0 0 18px; color: var(--ink-soft); font-size: .95rem; }
 
-  /* Where the Dograh widget renders */
-  #dograh-inline-container { min-height: 0; }
+  /* Talk button (Headless mode — Dograh renders no UI of its own) */
   .talk-btn { display:inline-block; margin:14px 0 6px; padding:14px 28px; font:inherit; font-weight:600; font-size:1.05rem; color:#fff; background:#1f3a5f; border:0; border-radius:999px; cursor:pointer; }
   .talk-btn:hover { background:#2e5c8a; }
   .talk-btn[disabled] { opacity:.6; cursor:not-allowed; }
   .talk-status { min-height:1.4em; margin:4px 0 0; font-size:.95rem; }
-
-  #dograh-inline-container:empty {
-    border: 2px dashed var(--line);
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    color: var(--ink-soft);
-    font-size: .95rem;
-    text-align: center;
-    padding: 24px;
-  }
-  #dograh-inline-container:empty::before {
-    content: "The voice assistant will appear here. If it doesn\2019t, the Dograh embed code hasn\2019t been added to this page yet.";
-  }
 
   .tips { margin: 18px 0 0; padding: 0; list-style: none; font-size: .9rem; color: var(--ink-soft); display: grid; gap: 6px; }
 
@@ -160,8 +145,6 @@
     <h2 id="stage-title">Start a conversation</h2>
     <p>Press the button, allow your microphone, then speak.</p>
 
-    <!-- The Dograh widget renders inside this div. Keep it empty. -->
-    <div id="dograh-inline-container"></div>
     <button id="talk-btn" type="button" class="talk-btn" aria-live="polite">Start talking</button>
     <p id="talk-status" class="talk-status" role="status"></p>
 
@@ -188,6 +171,23 @@
   })();
 </script>
 
+
+<script>
+  // Pass the business name to the Dograh agent as context, once the widget has loaded.
+  (function () {
+    var name = new URLSearchParams(window.location.search).get("name") || new URLSearchParams(window.location.search).get("clinic");
+    if (!name) return;
+    name = name.slice(0, 60);
+    var tries = 0, t = setInterval(function () {
+      if (window.DograhWidget && window.DograhWidget.setContext) {
+        window.DograhWidget.setContext({ business_name: name });
+        clearInterval(t);
+      } else if (++tries > 40) {
+        clearInterval(t);
+      }
+    }, 250);
+  })();
+</script>
 
 <script>
   // Start/stop button for the Dograh widget. Safe if the widget has not loaded yet.
@@ -220,13 +220,22 @@
   })();
 </script>
 
-<!-- ============================================================
-     PASTE YOUR DOGRAH EMBED CODE BELOW THIS LINE
-     (Dograh dashboard > your agent > Settings > Add to Website >
-      Configure Widget > Copy Code)
-     It is a <script> block. Replace this whole comment with it.
-     ============================================================ -->
-
+<script>
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = 'https://app.dograh.com/embed/dograh-widget.js?token=emb_miq3rvIxA6vG73nc2yYHDgAmrhcLwj1-oI1gaJGfQxw&environment=production&apiEndpoint=https://api.dograh.com';
+    // Details about this visitor, available in your prompts as
+    // {{initial_context.page_url}}. Edit these or add your own.
+    js.setAttribute('data-dograh-context', JSON.stringify({
+      page_url: window.location.href,
+      today: new Date().toISOString().slice(0, 10)
+    }));
+    js.async = true;
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'dograh-widget'));
+</script>
 
 </body>
 </html>
